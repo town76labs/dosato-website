@@ -29,7 +29,7 @@ export function dok(cx, P, son, faz, { bas = 0, ust = [], bosluk = 8, zemin = [2
     cx.lineCap = 'round'; cx.lineWidth = w; yol(Math.max(bas, i - (m ? 1 : 0)), j); i = j;
   }
   cx.globalCompositeOperation = 'source-atop';
-  for (let i = bas; i < son; i += 4) { const j = Math.min(son, i + 5), a = Math.max(bas, i - 2); if (dis(i) && dis(j - 1)) continue; cx.lineCap = i < bas + 5 || i > son - 12 ? 'round' : 'butt'; cx.lineWidth = P[i][3] + 3; cx.strokeStyle = renk(faz(i), P[i][2], zemin); yol(a, j); }
+  for (let i = bas, n; i < son; i += n) { n = P[i][2] === P[Math.min(son, i + 4)][2] ? 4 : 1; const j = Math.min(son, i + n + 1), a = Math.max(bas, i - 2); /* solan yerde adım küçülür, basamak görünmez */ if (dis(i) && dis(j - 1)) continue; cx.lineCap = i < bas + 5 || i > son - 12 ? 'round' : 'butt'; cx.lineWidth = P[i][3] + 3; cx.strokeStyle = renk(faz(i), P[i][2], zemin); yol(a, j); }
   cx.globalCompositeOperation = 'source-over';
 }
 

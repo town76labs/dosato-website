@@ -77,8 +77,8 @@ function kur() {
 
 // Kalem, kaydırılan yere kadar olan çizgiyi sırayla çizer
 function yurut(dt, ust, vh) {
-  const sinir = ust + vh * .84, alt = ust + vh > ana.scrollHeight - 40; let hedef = 0;
-  for (const q of parcalar) { if (alt || q.Y.at(-1) <= sinir) { hedef = q.bas + q.uz; continue; } let i = 0; while (i < q.Y.length && q.Y[i] <= sinir) i++; if (i) hedef = q.bas + q.L[i - 1]; if (q.Y[0] > sinir) break; }
+  const sinir = ust + vh * .84, alt = ust + vh > ana.scrollHeight - 40; let hedef = acilis; // ad, ekran ne kadar kısa olursa olsun açılışta yazılır
+  for (const q of parcalar) { if (alt || q.Y.at(-1) <= sinir) { hedef = q.bas + q.uz; continue; } let i = 0; while (i < q.Y.length && q.Y[i] <= sinir) i++; if (i) hedef = Math.max(acilis, q.bas + q.L[i - 1]); if (q.Y[0] > sinir) break; }
   const kalan = hedef - kalem; if (kalan <= 0) return; const ilk = kalem < acilis, k = dar ? .5 : 1; if (kalan > 9000) kalem = hedef - 3000; kalem = Math.min(hedef, kalem + dt * (ilk ? 1750 * W / (dar ? 900 : 1440) : kis(kalan * 2.2, 1300 * k, 7000)));
 }
 
@@ -127,7 +127,7 @@ $('#t-ana').addEventListener('click', () => { hop.v = 9; }); $('.dkutu').addEven
 
 // ---- haber ver penceresi, dil menüsü
 {
-  const p = $('#haber'); $$('[data-haber]').forEach(b => b.addEventListener('click', () => p.showModal())); const disari = e => { const R = p.getBoundingClientRect(); return e.target === p && (e.clientX < R.left || e.clientX > R.right || e.clientY < R.top || e.clientY > R.bottom); }; let dis = false; // iç boşluğa dokunmak kapatmaz
+  const p = $('#haber'); $$('[data-haber]').forEach(b => b.addEventListener('click', e => { p.showModal(); if (e.detail) p.focus(); })); const disari = e => { const R = p.getBoundingClientRect(); return e.target === p && (e.clientX < R.left || e.clientX > R.right || e.clientY < R.top || e.clientY > R.bottom); }; let dis = false; // iç boşluğa dokunmak kapatmaz
   p.addEventListener('pointerdown', e => { dis = disari(e); }); p.addEventListener('click', e => { if ((dis && disari(e)) || e.target.closest('[data-kapat]')) p.close(); });
   const d = $('details.dil'); document.addEventListener('click', e => { if (!d.contains(e.target)) d.open = false; }); d.addEventListener('keydown', e => { if (e.key === 'Escape') { d.open = false; d.firstElementChild.focus(); } });
 }

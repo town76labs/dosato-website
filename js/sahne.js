@@ -9,8 +9,8 @@ export function sahne(kok, V) {
   let W = 0, H = 0, dar = false, yan = false, w = 12, r = 30, kucuk = 1, orta = 0, D = [], z = 0, goster = 0, ustte = null, secili = -1; const u = new Yay(0, 200, 26), G = [-84, -28, 0], uzerinde = { x: null };
   // Kilo ve seviye grafiğinin yeri. tb: taban, tv: en yüksek nokta. Olağan boylarda taslaktaki oran; yazıya değecekse çizim aşağı iner, sığmıyorsa ilmek ve değer küçülür
   const egri = [
-    { oran: () => [.5, dar ? .74 : .77], pay: () => dar ? 62 : 80, sol: () => yan ? W * .5 : dar ? 26 : W * .08, sag: () => dar ? 58 : W * .13, bas: -84, T: 84, v: kiloF, t: x => (x - mn) / (mx - mn), dene: ['88,8', 'kg'] },
-    { oran: () => [.52, dar ? .75 : .78], pay: () => dar ? 50 : 60, sol: () => yan ? W * .5 : dar ? 18 : W * .06, sag: () => dar ? 34 : W * .09, bas: -29, T: 36, v: sevF, t: x => x / tepe, dene: ['≈8,8', 'mg'] }];
+    { oran: () => [.5, dar ? .74 : .77], pay: () => yan ? 76 : dar ? 69 : 80, sol: () => yan ? W * .5 : dar ? 26 : W * .08, sag: () => dar ? 58 : W * .13, bas: -84, T: 84, v: kiloF, t: x => (x - mn) / (mx - mn), dene: ['88,8', 'kg'] },
+    { oran: () => [.52, dar ? .75 : .78], pay: () => yan ? 62 : dar ? 58 : 60, sol: () => yan ? W * .5 : dar ? 18 : W * .06, sag: () => dar ? 34 : W * .09, bas: -29, T: 36, v: sevF, t: x => x / tepe, dene: ['≈8,8', 'mg'] }];
   const eksen = (i, tv, tb) => { const { sol, sag, bas, T, v, t } = egri[i], a = sol(), en = W - a - sag(), gx = g => a + (g - bas) / T * en, xg = x => (x - a) / en * T + bas, y = x => ara(tb, tv, t(v(xg(x)))); return { a, gx, xg, y: x => ara(tb, tv, t(x)), f: yan ? x => x >= a ? y(x) : ara(orta, y(a), yumus(kis((x - a) / (W * .1) + 1))) : y }; };
   function kur() {
     W = yap.clientWidth; H = yap.clientHeight; yan = YAN.matches; dar = W < 760 || yan; w = kis(W * .011, 8, 15); const r0 = dar ? 23 : kis(W * .027, 23, 40), ust = sekme.parentNode.querySelector('.adimlar').offsetTop, alt = dar ? ornek.offsetTop : sekme.offsetTop, cx = cv.getContext('2d'), R = yap.getBoundingClientRect();
@@ -58,7 +58,9 @@ export function sahne(kok, V) {
   const SEKIL = [kilo, seviye, haftalar];
 
   function kare(dt) {
-    const R = kok.getBoundingClientRect(); document.documentElement.classList.toggle('sahnede', R.top < 1 && R.bottom > innerHeight - 1); if (!W || R.bottom < 0 || R.top > innerHeight) return; z += dt; goster = az.matches ? 1 : Math.min(1, goster + (R.top < innerHeight * .55 ? dt / 1.3 : 0));
+    const R = kok.getBoundingClientRect(), S = sekme.getBoundingClientRect(), vh = innerHeight, hal = (ad, k) => document.documentElement.classList.toggle(ad, k); hal('sahnede', R.top < 1 && R.bottom > vh - 1);
+    hal('cikarken', R.top < 0 && R.bottom < vh - 1 && S.bottom > -160); hal('ustrenk', R.top < 160 && R.bottom > -20); hal('altrenk', R.top < vh + 160 && R.bottom > vh - 20); // sayfa.css: sahne kayıp giderken üst çubuk başlığın ve sekmelerin üstüne binmez, Safari çubukları karonun grisine boyanmaz
+    if (!W || R.bottom < 0 || R.top > innerHeight) return; z += dt; goster = az.matches ? 1 : Math.min(1, goster + (R.top < innerHeight * .55 ? dt / 1.3 : 0));
     const s = p(), i = Math.min(2, s | 0), ic = s - i, e = i < 2 ? yumus(kis((ic - 1 + GECIS) / GECIS)) : 0, simdi = e > .5 ? i + 1 : i;
     // Kaydırdıkça ilmek çizginin üstünde yuvarlanır ve bugüne varır
     G[0] = az.matches ? 0 : ara(-84, 0, yumus(kis((s + .1) / .62))); G[1] = az.matches ? 0 : ara(-27, 0, yumus(kis((s - 1) / .62))); if (ustte !== i) { ustte = i; if (i < 2) { u.x = u.h = G[i]; u.v = 0; } }
