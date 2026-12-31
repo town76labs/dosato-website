@@ -50,7 +50,7 @@ function kur() {
       ...kalinlas(bez([-60, a[1]], [R.x * .3, a[1]], [R.x * .8, a[1]], a), K, a[3]).slice(0, -1), ...T, ...kalinlas(bez(b, [ara(b[0], D, .22), b[1] + (dar ? 0 : 20)], [ara(b[0], D, .3), ys], [D, ys]), b[3], K).slice(1)], e = $$('.tabak span');
     parca(P, { u0: .02, dalga: dar ? 2600 : 4600, gecis: e.map((k, i) => [40 + T.length * [.3, .52, .7, .94][i] | 0, k]) });
   }
-  // 4. Hekim raporu: iki sayfanın kendi çizgilerini birbirine bağlar
+  // 4. Doktor raporu: iki sayfanın kendi çizgilerini birbirine bağlar
   {
     const [A, B] = $$('.kagitlar img').map(kutu), k = V.kagit, no = (R, q) => [R.y + q[0] * R.h, Math.max(3, q[1] * R.h)], [y1, w1] = no(A, k.sag[0]), [y2, w2] = no(A, k.sag[1]), [y3, w3] = no(B, k.sol2), [y4, w4] = no(B, k.sag2), s1 = A.x + A.w - 1, sol2 = B.x + 1, s2 = B.x + B.w - 1;
     parca(kalinlas(bez([D, y1], [ara(D, s1, .4), y1], [ara(D, s1, .7), y1], [s1, y1]), K, w1), { u0: .2, u1: .5, akis: 0 });
